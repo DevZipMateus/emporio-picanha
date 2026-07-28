@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empório Picanha — Atacadista de Proteína Bovina | São Bernardo do Campo/SP</title>
+  <meta name="description" content="Empório Picanha é um atacadista de proteína bovina localizado em São Bernardo do Campo/SP. Qualidade, procedência e atendimento direto ao seu negócio.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="canonical" href="https://www.emporiopicanha.com.br/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --red: #CC0000;
+      --red-hover: #AA0000;
+      --red-light: rgba(204,0,0,0.12);
+      --dark: #111111;
+      --black: #0A0A0A;
+      --muted: rgba(255,255,255,0.58);
+      --border: rgba(255,255,255,0.08);
+      --white: #FFFFFF;
+      --header-h: 80px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ===== SCROLL PROGRESS ===== */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--red); width: 0%;
+      z-index: 9999; transition: width 0.1s linear;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 26px; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      transition: all 0.22s ease; cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--red); color: var(--white);
+      border-color: var(--red);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: skewX(-15deg);
+      transition: left 0.45s ease;
+      pointer-events: none;
+    }
+    .btn-primary:hover { background: var(--red-hover); border-color: var(--red-hover); }
+    .btn-primary:hover::after { left: 160%; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.18);
+      color: var(--white);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.35); }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #header.scrolled {
+      background: rgba(10,10,10,0.99);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .header-inner {
+      height: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+      max-width: 1160px; margin: 0 auto; padding: 0 24px;
+    }
+    .header-logo { display: flex; align-items: center; flex-shrink: 0; }
+    .header-logo img { height: 54px; width: auto; object-fit: contain; }
+    .nav { display: flex; align-items: center; gap: 2px; }
+    .nav a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 3px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav a:hover  { color: var(--white); background: rgba(255,255,255,0.08); }
+    .nav a.active { color: var(--red); background: var(--red-light); }
+    .header-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    /* Hamburger */
+    .menu-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .menu-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px; transition: all 0.3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: var(--header-h); left: 0; right: 0;
+      background: #111; border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px; flex-direction: column; gap: 2px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.65); padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 1rem; font-weight: 500; transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--red); }
+    .mobile-menu a.mm-active { color: var(--red); }
+    .mobile-menu .mm-cta {
+      margin-top: 14px;
+      background: var(--red); color: #fff;
+      padding: 13px; text-align: center; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: 0.05em;
+    }
+    .mobile-menu .mm-cta:hover { background: var(--red-hover); color: #fff; }
+
+    /* ===== HERO ===== */
+    #inicio {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('images/hero-bg.jpg');
+      background-size: cover; background-position: center;
+      animation: heroBgZoom 12s ease-in-out infinite alternate;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(10,10,10,0.88) 0%,
+        rgba(10,10,10,0.72) 50%,
+        rgba(204,0,0,0.18) 100%
+      );
+    }
+    @keyframes heroBgZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.07); }
+    }
+    /* Floating orbs */
+    .hero-orbs { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .hero-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.22;
+    }
+    .hero-orb:nth-child(1) {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #CC0000 0%, transparent 70%);
+      top: -120px; right: -80px;
+      animation: floatA 9s ease-in-out infinite;
+    }
+    .hero-orb:nth-child(2) {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, #880000 0%, transparent 70%);
+      bottom: 80px; left: 10%;
+      animation: floatB 12s ease-in-out infinite;
+    }
+    .hero-orb:nth-child(3) {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #CC0000 0%, transparent 70%);
+      top: 40%; left: 55%;
+      animation: floatC 7s ease-in-out infinite;
+    }
+    @keyframes floatA {
+      0%,100% { transform: translate(0,0); }
+      50%      { transform: translate(-30px, 40px); }
+    }
+    @keyframes floatB {
+      0%,100% { transform: translate(0,0); }
+      50%      { transform: translate(28px,-36px); }
+    }
+    @keyframes floatC {
+      0%,100% { transform: translate(0,0); }
+      50%      { transform: translate(-18px, 22px); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1160px; margin: 0 auto; padding: 140px 24px 80px;
+      width: 100%;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(204,0,0,0.15); border: 1px solid rgba(204,0,0,0.4);
+      color: #ff6666; padding: 6px 14px; border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0; animation: heroFadeUp 0.6s ease 0.2s both;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red);
+    }
+    #inicio h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800; line-height: 1.02; letter-spacing: -0.01em;
+      margin-top: 20px; max-width: 760px;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+      opacity: 0; animation: heroFadeUp 0.72s ease 0.38s both;
+    }
+    #inicio h1 em {
+      font-style: normal; color: var(--red);
+      position: relative;
+    }
+    #inicio .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,0.78); line-height: 1.65;
+      max-width: 520px; margin-top: 22px;
+      opacity: 0; animation: heroFadeUp 0.72s ease 0.55s both;
+    }
+    .hero-actions {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+      margin-top: 36px;
+      opacity: 0; animation: heroFadeUp 0.72s ease 0.7s both;
+    }
+    .hero-accent {
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      margin-top: 52px; padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      opacity: 0; animation: heroFadeUp 0.72s ease 0.85s both;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--red);
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-size: 0.82rem; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero-divider { width: 1px; height: 44px; background: rgba(255,255,255,0.15); }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTIONS BASE ===== */
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-tag {
+      display: block;
+      width: max-content;
+      background: var(--red); color: #fff;
+      border: 1px solid var(--red);
+      padding: 4px 12px; border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .cortes-header .section-tag,
+    .valores-header .section-tag {
+      margin-left: auto; margin-right: auto;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.01em; margin-bottom: 16px;
+      position: relative; display: inline-block;
+    }
+    .section-title::after {
+      content: ''; position: absolute;
+      bottom: -8px; left: 0;
+      width: 0; height: 3px;
+      background: var(--red); border-radius: 2px;
+      transition: width 0.55s cubic-bezier(.4,0,.2,1) 0.2s;
+    }
+    .section-title.line-in::after { width: 48px; }
+    .section-sub {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left {
+      opacity: 0; transform: translateX(-36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-right {
+      opacity: 0; transform: translateX(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ===== SOBRE ===== */
+    #sobre { background: #0e0e0e; }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .sobre-text .section-sub { margin-bottom: 28px; }
+    .sobre-highlights {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-top: 28px;
+    }
+    .sobre-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 4px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .sobre-item:hover {
+      border-color: rgba(204,0,0,0.3);
+      background: rgba(204,0,0,0.05);
+    }
+    .sobre-item-icon {
+      flex-shrink: 0; width: 36px; height: 36px;
+      background: var(--red-light); border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red);
+    }
+    .sobre-item-icon svg { width: 18px; height: 18px; }
+    .sobre-item-text strong {
+      display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 3px;
+    }
+    .sobre-item-text span {
+      font-size: 0.87rem; color: var(--muted); line-height: 1.5;
+    }
+    .sobre-image { position: relative; border-radius: 6px; overflow: hidden; }
+    .sobre-image img {
+      width: 100%; height: 480px;
+      object-fit: cover; border-radius: 6px;
+      transition: transform 0.6s ease;
+    }
+    .sobre-image:hover img { transform: scale(1.03); }
+    .sobre-image-badge {
+      position: absolute; bottom: 20px; left: 20px;
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 12px 18px;
+    }
+    .sobre-image-badge strong {
+      display: block; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem; font-weight: 800; color: var(--red); line-height: 1;
+    }
+    .sobre-image-badge span {
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ===== NÚMEROS ===== */
+    #numeros { background: #0A0A0A; }
+    .numeros-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; border: 1px solid var(--border); border-radius: 6px;
+      overflow: hidden;
+    }
+    .num-card {
+      padding: 40px 28px; text-align: center;
+      background: rgba(255,255,255,0.02);
+      border-right: 1px solid var(--border);
+      transition: background 0.25s;
+    }
+    .num-card:last-child { border-right: none; }
+    .num-card:hover { background: rgba(204,0,0,0.06); }
+    .num-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3.2rem; font-weight: 800; color: var(--red);
+      line-height: 1; display: block;
+    }
+    .num-label {
+      display: block; margin-top: 8px;
+      font-size: 0.82rem; color: var(--muted);
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+
+    /* ===== CORTES ===== */
+    #cortes { background: #0e0e0e; }
+    .cortes-header { text-align: center; margin-bottom: 56px; }
+    .cortes-header .section-sub { margin: 0 auto; }
+    .cortes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .corte-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .corte-card:hover {
+      border-color: rgba(204,0,0,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(204,0,0,0.12);
+    }
+    .corte-img {
+      height: 220px; overflow: hidden; position: relative;
+    }
+    .corte-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .corte-card:hover .corte-img img { transform: scale(1.07); }
+    .corte-img::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, rgba(14,14,14,1), transparent);
+    }
+    .corte-body { padding: 22px 22px 26px; }
+    .corte-tag {
+      display: inline-block;
+      background: var(--red-light); color: var(--red);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 2px;
+      margin-bottom: 10px;
+    }
+    .corte-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.45rem; font-weight: 700; margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .corte-body p {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    }
+
+    /* ===== DESTAQUE (feature strip) ===== */
+    #destaque {
+      position: relative; overflow: hidden;
+      padding: 0;
+    }
+    .destaque-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('images/ep_06.jpg');
+      background-size: cover; background-position: center 40%;
+    }
+    .destaque-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10,10,10,0.96) 0%,
+        rgba(10,10,10,0.82) 55%,
+        rgba(204,0,0,0.25) 100%
+      );
+    }
+    .destaque-inner {
+      position: relative; z-index: 2;
+      max-width: 1160px; margin: 0 auto;
+      padding: 100px 24px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .destaque-text .section-title { display: block; }
+    .destaque-text .section-sub { margin-top: 16px; }
+    .destaque-list {
+      display: flex; flex-direction: column; gap: 18px;
+      margin-top: 32px;
+    }
+    .destaque-row {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .destaque-row-num {
+      flex-shrink: 0; width: 32px; height: 32px;
+      background: var(--red); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 800;
+    }
+    .destaque-row-text strong { display: block; font-size: 0.97rem; font-weight: 600; margin-bottom: 3px; }
+    .destaque-row-text span { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .destaque-img {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    .destaque-img img {
+      width: 100%; height: 420px; object-fit: cover;
+      display: block;
+    }
+
+    /* ===== VALORES ===== */
+    #valores { background: #0A0A0A; }
+    .valores-header { text-align: center; margin-bottom: 56px; }
+    .valores-header .section-sub { margin: 0 auto; }
+    .valores-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .valor-card {
+      padding: 36px 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 6px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .valor-card:hover {
+      border-color: rgba(204,0,0,0.35);
+      background: rgba(204,0,0,0.04);
+    }
+    .valor-icon {
+      width: 48px; height: 48px;
+      background: var(--red-light); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; color: var(--red);
+    }
+    .valor-icon svg { width: 22px; height: 22px; }
+    .valor-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .valor-card p {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.65;
+    }
+
+    /* ===== CONTATO ===== */
+    #contato { background: #0e0e0e; }
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+    .contato-info { display: flex; flex-direction: column; gap: 20px; }
+    .contato-info .section-sub { margin-bottom: 8px; }
+    .c-item {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .c-icon {
+      flex-shrink: 0; width: 40px; height: 40px;
+      background: var(--red-light); border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red);
+    }
+    .c-icon svg { width: 18px; height: 18px; }
+    .c-text strong { display: block; font-size: 0.87rem; font-weight: 600; margin-bottom: 3px; }
+    .c-text span, .c-text a {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+    }
+    .c-text a:hover { color: var(--red); }
+    .contato-map {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--border);
+      height: 380px;
+    }
+    .contato-map iframe {
+      width: 100%; height: 100%; border: none; display: block;
+      filter: grayscale(40%) invert(90%) contrast(88%) hue-rotate(180deg);
+    }
+
+    /* ===== BADGE MONTESITE ===== */
+    #montesite-footer-badge,
+    #montesite-footer-badge * {
+      position: static !important;
+      bottom: auto !important;
+      right: auto !important;
+      left: auto !important;
+      top: auto !important;
+      float: none !important;
+    }
+    #montesite-footer-badge {
+      max-width: 100%;
+      overflow: hidden;
+      padding: 0 24px 20px;
+      box-sizing: border-box;
+    }
+    #montesite-footer-badge iframe {
+      max-width: 100% !important;
+      display: block !important;
+    }
+    @media (max-width: 768px) {
+      #montesite-footer-badge { padding: 0 20px 16px; }
+    }
+    @media (max-width: 480px) {
+      #montesite-footer-badge { padding: 0 16px 14px; }
+    }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 56px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 240px 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-logo img { height: 50px; object-fit: contain; margin-bottom: 16px; }
+    .footer-logo p {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.65;
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.9rem; color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.82rem; color: rgba(255,255,255,0.35);
+    }
+
+    /* ===== WA FLOAT ===== */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 900;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .wa-float-label {
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; padding: 8px 14px; border-radius: 3px;
+      font-size: 0.85rem; font-weight: 500;
+      opacity: 0; transform: translateX(8px);
+      transition: all 0.25s ease; pointer-events: none;
+      white-space: nowrap;
+    }
+    .wa-float:hover .wa-float-label { opacity: 1; transform: translateX(0); }
+    .wa-float-btn {
+      width: 54px; height: 54px;
+      background: #25d366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .wa-float-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+    .wa-float-btn svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Telas largas — ajustes finos de header */
+    @media (max-width: 1200px) {
+      .nav a { padding: 7px 10px; font-size: 0.87rem; }
+      .header-cta .btn { padding: 9px 14px; font-size: 0.88rem; }
+    }
+
+    /* Tablet landscape (≤ 1024px) */
+    @media (max-width: 1024px) {
+      .sobre-grid { gap: 40px; }
+      .sobre-image img { height: 400px; }
+      .cortes-grid { grid-template-columns: repeat(2, 1fr); }
+      .valores-grid { grid-template-columns: repeat(2, 1fr); }
+      .destaque-inner { gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-top .footer-logo { grid-column: 1 / -1; }
+    }
+
+    /* Tablet portrait (≤ 900px) — nav vira hamburger */
+    @media (max-width: 900px) {
+      .nav, .header-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .header-inner { padding: 0 16px; }
+      .header-logo img { height: 46px; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-image { order: -1; }
+      .sobre-image img { height: 320px; }
+      .destaque-inner { grid-template-columns: 1fr; gap: 36px; }
+      .destaque-img { display: none; }
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contato-map { height: 300px; }
+    }
+
+    /* Tablet pequeno / mobile grande (≤ 768px) */
+    @media (max-width: 768px) {
+      section { padding: 72px 20px; }
+      .numeros-grid { grid-template-columns: repeat(2, 1fr); }
+      .num-card { padding: 32px 20px; }
+      .num-value { font-size: 2.7rem; }
+      .num-card:nth-child(2) { border-right: none; }
+      .num-card:nth-child(1),
+      .num-card:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .cortes-grid { grid-template-columns: 1fr; }
+      .corte-img { height: 200px; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-top .footer-logo { grid-column: auto; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+
+    /* Mobile (≤ 640px) */
+    @media (max-width: 640px) {
+      .valores-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { justify-content: center; }
+      .hero-accent { flex-direction: column; gap: 16px; }
+      .hero-divider { display: none; }
+      .hero-sub { font-size: 1.05rem; max-width: 100%; }
+      .destaque-list { gap: 14px; }
+      .destaque-row-num { width: 28px; height: 28px; font-size: 0.95rem; flex-shrink: 0; }
+      .contato-map { height: 260px; }
+      .sobre-highlights { gap: 10px; }
+    }
+
+    /* Mobile pequeno (≤ 480px) */
+    @media (max-width: 480px) {
+      #inicio h1 { font-size: 2.4rem; }
+      .hero-inner { padding: 110px 16px 56px; }
+      .hero-sub { font-size: 1rem; }
+      section { padding: 60px 16px; }
+      .numeros-grid { grid-template-columns: 1fr; }
+      .num-card { border-right: none !important; }
+      .num-card:not(:last-child) { border-bottom: 1px solid var(--border) !important; }
+      .sobre-item { flex-direction: column; gap: 10px; }
+      .sobre-image img { height: 240px; }
+      .corte-img { height: 180px; }
+      .contato-map { height: 220px; }
+      .c-icon { width: 36px; height: 36px; }
+      .c-item { gap: 12px; }
+      .header-logo img { height: 42px; }
+      .valor-card { padding: 28px 20px; }
+      .footer-col h4 { font-size: 1rem; }
+    }
+
+    /* Mobile muito pequeno (≤ 375px) */
+    @media (max-width: 375px) {
+      #inicio h1 { font-size: 2rem; }
+      .hero-inner { padding: 100px 14px 48px; }
+      section { padding: 52px 14px; }
+      .section-title { font-size: 1.85rem; }
+      .hero-tag { font-size: 0.76rem; padding: 5px 10px; }
+      .btn { padding: 11px 20px; font-size: 0.98rem; }
+      .wa-float { bottom: 18px; right: 18px; }
+      .wa-float-btn { width: 48px; height: 48px; }
+      .wa-float-btn svg { width: 22px; height: 22px; }
+      .corte-img { height: 165px; }
+      .contato-map { height: 200px; }
+      .num-card { padding: 28px 16px; }
+    }
+
+    /* Telas minúsculas (≤ 320px) */
+    @media (max-width: 320px) {
+      #inicio h1 { font-size: 1.75rem; }
+      section { padding: 44px 12px; }
+      .num-value { font-size: 2.2rem; }
+      .corte-img { height: 150px; }
+      .header-logo img { height: 38px; }
+      .hero-sub { font-size: 0.95rem; }
+      .section-title { font-size: 1.65rem; }
+    }
+
+    @media (hover: none) {
+      .btn-primary::after { display: none; }
+      .corte-card:hover { transform: none; }
+    }
+
+    /* ===== EFEITOS VISUAIS ===== */
+    .cursor-glow {
+      position: fixed; pointer-events: none; z-index: 9997;
+      width: 380px; height: 380px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(204,0,0,0.07) 0%, transparent 65%);
+    }
+    .section-tag { position: relative; overflow: hidden; }
+    .section-tag::after {
+      content: ''; position: absolute; top: 0; left: -110%;
+      width: 55%; height: 100%; transform: skewX(-15deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.26), transparent);
+      animation: tagShimmer 4s ease-in-out infinite;
+    }
+    @keyframes tagShimmer {
+      0%        { left: -110%; }
+      40%, 100% { left: 160%; }
+    }
+    .wa-float-btn { position: relative; }
+    .wa-float-btn::before {
+      content: ''; position: absolute; inset: -5px;
+      border-radius: 50%; pointer-events: none;
+      border: 2px solid rgba(37,211,102,0.5);
+      animation: waPulseRing 2.4s ease-out infinite;
+    }
+    @keyframes waPulseRing {
+      0%   { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .num-value.lit { text-shadow: 0 0 28px rgba(204,0,0,0.55); }
+    .sobre-image::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.07) 50%, transparent 70%);
+      transform: translateX(-110%); transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+    .sobre-image:hover::after { transform: translateX(120%); }
+    .valor-card { position: relative; overflow: hidden; }
+    .valor-card::before {
+      content: ''; position: absolute;
+      top: -60%; left: -80%; width: 50%; height: 220%;
+      transform: skewX(-15deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+      transition: left 0.75s ease;
+    }
+    .valor-card:hover::before { left: 160%; }
+    .corte-card { transform-style: preserve-3d; }
+    @media (hover: none) {
+      .cursor-glow { display: none; }
+      .section-tag::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#inicio" class="header-logo" aria-label="Empório Picanha — início">
+      <img src="logo.png" alt="Logo Empório Picanha">
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#inicio" class="active">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#cortes">Produtos</a>
+      <a href="#valores">Empresa</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-cta">
+      <a href="https://wa.me/5511947751976" class="btn btn-primary" aria-label="Falar pelo WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="#inicio" class="mm-active">Início</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#cortes">Produtos</a>
+  <a href="#valores">Empresa</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/5511947751976" class="mm-cta">Falar pelo WhatsApp</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs">
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-tag">Atacadista de Proteína Bovina</span>
+    <h1>Qualidade direto<br>da origem para<br><em>o seu negócio</em></h1>
+    <p class="hero-sub">
+      Fornecemos proteína bovina de alta procedência para estabelecimentos em São Bernardo do Campo e região. Atendimento B2B com agilidade e confiança desde 2020.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511947751976" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Fale Conosco
+      </a>
+      <a href="#sobre" class="btn btn-ghost">Conheça a empresa</a>
+    </div>
+    <div class="hero-accent">
+      <div class="hero-stat">
+        <strong>2020</strong>
+        <span>Fundação</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <strong>B2B</strong>
+        <span>Atacadista</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <strong>SBC/SP</strong>
+        <span>Localização</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid">
+      <div class="sobre-text reveal-left">
+        <span class="section-tag">Quem somos</span>
+        <h2 class="section-title">Uma empresa fundada<br>com propósito</h2>
+        <p class="section-sub">
+          Em setembro de 2020, Leonardo Bernardino Salles e seu pai fundaram o Empório Picanha com uma missão clara: levar proteína bovina de qualidade diretamente ao mercado atacadista, com honestidade, agilidade e compromisso com o cliente.
+        </p>
+        <p class="section-sub" style="margin-top: 14px;">
+          Somos um atacadista especializado em proteína bovina, atendendo restaurantes, açougues, hotéis e distribuidoras que buscam fornecedores confiáveis e preço competitivo no ABC paulista e região.
+        </p>
+        <div class="sobre-highlights">
+          <div class="sobre-item reveal" style="transition-delay:0.1s">
+            <div class="sobre-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="sobre-item-text">
+              <strong>Procedência garantida</strong>
+              <span>Trabalhamos com fornecedores rastreados e inspecionados, garantindo segurança alimentar em cada entrega.</span>
+            </div>
+          </div>
+          <div class="sobre-item reveal" style="transition-delay:0.2s">
+            <div class="sobre-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="sobre-item-text">
+              <strong>Entrega pontual</strong>
+              <span>Logística ágil e comprometida com os prazos acordados, para que sua operação nunca pare por falta de produto.</span>
+            </div>
+          </div>
+          <div class="sobre-item reveal" style="transition-delay:0.3s">
+            <div class="sobre-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="sobre-item-text">
+              <strong>Preço atacadista competitivo</strong>
+              <span>Margens pensadas para o seu negócio crescer. Atendimento direto, sem intermediários desnecessários.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-image reveal-right">
+        <img src="images/ep_01.jpg" alt="Cortes bovinos frescos do Empório Picanha" loading="lazy">
+        <div class="sobre-image-badge">
+          <strong>+4 anos</strong>
+          <span>no mercado atacadista</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NÚMEROS ===== -->
+<section id="numeros">
+  <div class="section-inner">
+    <div class="numeros-grid">
+      <div class="num-card reveal">
+        <span class="num-value" data-count="2020" data-suffix="">2020</span>
+        <span class="num-label">Ano de fundação</span>
+      </div>
+      <div class="num-card reveal" style="transition-delay:0.1s">
+        <span class="num-value" data-count="100" data-suffix="%">100%</span>
+        <span class="num-label">Foco em B2B</span>
+      </div>
+      <div class="num-card reveal" style="transition-delay:0.2s">
+        <span class="num-value" data-count="5" data-suffix="+">5+</span>
+        <span class="num-label">Cortes disponíveis</span>
+      </div>
+      <div class="num-card reveal" style="transition-delay:0.3s">
+        <span class="num-value" data-count="5" data-suffix=" dias">5 dias</span>
+        <span class="num-label">Atendimento semanal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CORTES ===== -->
+<section id="cortes">
+  <div class="section-inner">
+    <div class="cortes-header reveal">
+      <span class="section-tag">Nossos produtos</span>
+      <h2 class="section-title">Cortes bovinos<br>de alta qualidade</h2>
+      <p class="section-sub">
+        Trabalhamos com os cortes mais demandados pelo mercado, todos com procedência rastreada e prontos para abastecer a sua operação.
+      </p>
+    </div>
+    <div class="cortes-grid">
+      <div class="corte-card reveal" style="transition-delay:0.05s">
+        <div class="corte-img">
+          <img src="images/ep_05.jpg" alt="Picanha bovina" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Destaque</span>
+          <h3>Picanha</h3>
+          <p>O corte mais nobre da traseira bovina, com capa de gordura uniforme. Ideal para churrascarias, restaurantes e distribuidoras de alto padrão.</p>
+        </div>
+      </div>
+      <div class="corte-card reveal" style="transition-delay:0.12s">
+        <div class="corte-img">
+          <img src="images/ep_03.jpg" alt="Fraldinha bovina" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Popular</span>
+          <h3>Fraldinha</h3>
+          <p>Corte versátil e suculento, muito apreciado em churrascos e preparações ao ponto. Alta saída no atacado pela excelente relação custo-benefício.</p>
+        </div>
+      </div>
+      <div class="corte-card reveal" style="transition-delay:0.19s">
+        <div class="corte-img">
+          <img src="images/tabuleiro.jpg" alt="Contrafilé bovino" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Premium</span>
+          <h3>Contrafilé</h3>
+          <p>Corte macio e saboroso da parte traseira, perfeito para bifes, rosbife e preparações especiais. Muito demandado por restaurantes e hotéis.</p>
+        </div>
+      </div>
+      <div class="corte-card reveal" style="transition-delay:0.26s">
+        <div class="corte-img">
+          <img src="images/acougue.jpg" alt="Alcatra bovina" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Versátil</span>
+          <h3>Alcatra</h3>
+          <p>Um dos cortes mais consumidos no Brasil, com baixo teor de gordura e textura macia. Indicado para bifes, cubos e preparo em molho.</p>
+        </div>
+      </div>
+      <div class="corte-card reveal" style="transition-delay:0.33s">
+        <div class="corte-img">
+          <img src="images/grelhado.jpg" alt="Maminha bovina" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Suculento</span>
+          <h3>Maminha</h3>
+          <p>Corte macio e de sabor delicado, perfeito assado ou na grelha. Muito procurado por açougues e restaurantes para cardápios premium.</p>
+        </div>
+      </div>
+      <div class="corte-card reveal" style="transition-delay:0.4s">
+        <div class="corte-img">
+          <img src="images/ep_04.jpg" alt="Outros cortes bovinos" loading="lazy">
+        </div>
+        <div class="corte-body">
+          <span class="corte-tag">Consulte</span>
+          <h3>Outros cortes</h3>
+          <p>Trabalhamos com uma ampla variedade de cortes bovinos conforme a demanda do seu negócio. Entre em contato para verificar disponibilidade e preços.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTAQUE ===== -->
+<section id="destaque">
+  <div class="destaque-bg"></div>
+  <div class="destaque-inner">
+    <div class="destaque-text reveal-left">
+      <span class="section-tag">Por que escolher</span>
+      <h2 class="section-title">Diferenciais que<br>fazem a diferença</h2>
+      <p class="section-sub">
+        Somos um parceiro estratégico para o seu negócio. Nosso foco é garantir que você receba o que precisa, quando precisa, com a qualidade que seus clientes exigem.
+      </p>
+      <div class="destaque-list">
+        <div class="destaque-row">
+          <div class="destaque-row-num">1</div>
+          <div class="destaque-row-text">
+            <strong>Atendimento direto e personalizado</strong>
+            <span>Sem intermediários. Fale direto com quem decide e resolva tudo com agilidade.</span>
+          </div>
+        </div>
+        <div class="destaque-row">
+          <div class="destaque-row-num">2</div>
+          <div class="destaque-row-text">
+            <strong>Produto com rastreabilidade</strong>
+            <span>Toda a proteína fornecida segue os padrões de inspeção sanitária vigentes.</span>
+          </div>
+        </div>
+        <div class="destaque-row">
+          <div class="destaque-row-num">3</div>
+          <div class="destaque-row-text">
+            <strong>Flexibilidade de volume</strong>
+            <span>Atendemos diferentes volumes conforme a necessidade do seu estabelecimento.</span>
+          </div>
+        </div>
+        <div class="destaque-row">
+          <div class="destaque-row-num">4</div>
+          <div class="destaque-row-text">
+            <strong>Condições comerciais competitivas</strong>
+            <span>Negociação transparente e preços adequados à realidade do mercado atacadista.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="destaque-img reveal-right">
+      <img src="images/ep_07.jpg" alt="Corte bovino premium — Empório Picanha" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== VALORES ===== -->
+<section id="valores">
+  <div class="section-inner">
+    <div class="valores-header reveal">
+      <span class="section-tag">Nossa essência</span>
+      <h2 class="section-title">Missão, Visão e Valores</h2>
+      <p class="section-sub">
+        Princípios que norteiam cada entrega e cada relacionamento que construímos com nossos clientes.
+      </p>
+    </div>
+    <div class="valores-grid">
+      <div class="valor-card reveal" style="transition-delay:0.08s">
+        <div class="valor-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Missão</h3>
+        <p>Fornecer proteína bovina de qualidade ao mercado atacadista com confiabilidade, preço justo e atendimento que respeita o tempo e as necessidades do cliente.</p>
+      </div>
+      <div class="valor-card reveal" style="transition-delay:0.16s">
+        <div class="valor-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Visão</h3>
+        <p>Ser reconhecido como o fornecedor de proteína bovina mais confiável do ABC paulista, expandindo parcerias e construindo relacionamentos duradouros com o mercado.</p>
+      </div>
+      <div class="valor-card reveal" style="transition-delay:0.24s">
+        <div class="valor-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Valores</h3>
+        <p>Honestidade nas negociações, qualidade sem concessões, pontualidade nas entregas, transparência nas relações e compromisso com o crescimento mútuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato">
+  <div class="section-inner">
+    <div class="contato-grid">
+      <div class="contato-info reveal-left">
+        <div>
+          <span class="section-tag">Fale conosco</span>
+          <h2 class="section-title">Entre em contato</h2>
+          <p class="section-sub">
+            Estamos prontos para atender o seu negócio. Envie uma mensagem pelo WhatsApp ou visite-nos em São Bernardo do Campo.
+          </p>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>Endereço</strong>
+            <span>Rua do Sacramento, 685<br>São Bernardo do Campo — SP</span>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/5511947751976">(11) 94775-1976</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>Horário de atendimento</strong>
+            <span>Segunda a sexta — 08h às 17h</span>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>CNPJ</strong>
+            <span>38.924.776/0001-70</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5511947751976" class="btn btn-primary" style="align-self: flex-start; margin-top: 8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar mensagem
+        </a>
+      </div>
+      <div class="contato-map reveal-right">
+        <iframe
+          src="https://maps.google.com/maps?q=Rua+do+Sacramento+685+São+Bernardo+do+Campo+SP&output=embed&z=16"
+          title="Localização Empório Picanha — São Bernardo do Campo"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Logo Empório Picanha">
+        <p>Atacadista de proteína bovina em São Bernardo do Campo. Qualidade, procedência e atendimento B2B desde 2020.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#cortes">Nossos cortes</a></li>
+          <li><a href="#valores">Missão e valores</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5511947751976">(11) 94775-1976</a></li>
+          <li><a href="#contato">Rua do Sacramento, 685</a></li>
+          <li><a href="#contato">São Bernardo do Campo — SP</a></li>
+          <li style="color:var(--muted); font-size:0.88rem; padding-top:4px;">Seg a Sex — 08h às 17h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Empório Picanha — CNPJ 38.924.776/0001-70. Todos os direitos reservados.</p>
+    </div>
+  </div>
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+</footer>
+
+<!-- ===== WA FLOAT ===== -->
+<a href="https://wa.me/5511947751976" class="wa-float" aria-label="Falar pelo WhatsApp">
+  <span class="wa-float-label">Fale pelo WhatsApp</span>
+  <div class="wa-float-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<script>
+  // Scroll progress
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  }, { passive: true });
+
+  // Header scroll state
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav a, .mobile-menu a:not(.mm-cta)');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          const href = a.getAttribute('href');
+          if (href === '#' + e.target.id) {
+            a.classList.add('active', 'mm-active');
+          } else {
+            a.classList.remove('active', 'mm-active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const menu   = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  // Reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Section title underline
+  const titleEls = document.querySelectorAll('.section-title');
+  const titleObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('line-in');
+        titleObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  titleEls.forEach(el => titleObs.observe(el));
+
+  // Number counter (skip 2020 — it's a year, not a count)
+  function animateCount(el, target, suffix, dur) {
+    let start = null;
+    const from = target > 1000 ? target : 0;
+    function step(ts) {
+      if (!start) start = ts;
+      const prog = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - prog, 3);
+      el.textContent = Math.round(from + (target - from) * ease) + suffix;
+      if (prog < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const numEls = document.querySelectorAll('[data-count]');
+  const numObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el     = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        animateCount(el, target, suffix, 1400);
+        numObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  numEls.forEach(el => numObs.observe(el));
+</script>
+
+<script>
+  // === CURSOR GLOW ===
+  if (!window.matchMedia('(hover: none)').matches) {
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    document.body.appendChild(glow);
+    let mx = -999, my = -999, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function tick() {
+      cx += (mx - cx) * 0.09; cy += (my - cy) * 0.09;
+      glow.style.left = cx + 'px'; glow.style.top = cy + 'px';
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // === PARTÍCULAS DE BRASA ===
+  (function() {
+    const section = document.getElementById('inicio');
+    const canvas  = document.createElement('canvas');
+    canvas.style.cssText = 'position:absolute;top:0;left:0;z-index:1;pointer-events:none;';
+    section.insertBefore(canvas, section.querySelector('.hero-inner'));
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    function resize() {
+      W = canvas.width  = section.offsetWidth;
+      H = canvas.height = section.offsetHeight;
+      canvas.style.width  = W + 'px';
+      canvas.style.height = H + 'px';
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    const TOTAL = 40;
+    const pts = [];
+    function make(rndY) {
+      return {
+        x: Math.random() * W, y: rndY ? Math.random() * H : H + 10,
+        r: Math.random() * 1.8 + 0.4,
+        vy: Math.random() * 0.85 + 0.3, vx: (Math.random() - 0.5) * 0.4,
+        a: Math.random() * 0.52 + 0.18,
+        life: 0, max: Math.random() * 180 + 90,
+        flick: Math.random() * Math.PI * 2,
+      };
+    }
+    for (let i = 0; i < TOTAL; i++) pts.push(make(true));
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach((p, i) => {
+        p.life++; p.flick += 0.065;
+        p.y -= p.vy; p.x += p.vx + Math.sin(p.flick) * 0.3;
+        const prog = p.life / p.max;
+        const a = p.a * (1 - prog) * (0.82 + 0.18 * Math.sin(p.flick * 2.8));
+        const g = Math.floor(prog * 100);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220,${g},0,${a})`; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220,${g},0,${a * 0.15})`; ctx.fill();
+        if (p.life >= p.max) pts[i] = make(false);
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // === PARALLAX ===
+  (function() {
+    const heroBg   = document.querySelector('.hero-bg');
+    const destBg   = document.querySelector('.destaque-bg');
+    const destSect = document.getElementById('destaque');
+    function onScroll() {
+      const sy = window.scrollY;
+      if (heroBg) heroBg.style.backgroundPositionY = `calc(50% + ${sy * 0.22}px)`;
+      if (destBg && destSect) {
+        const r = destSect.getBoundingClientRect();
+        const off = (window.innerHeight / 2 - r.top - r.height / 2) * 0.16;
+        destBg.style.backgroundPositionY = `calc(40% + ${off}px)`;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // === TILT 3D NOS CARDS ===
+  document.querySelectorAll('.corte-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'border-color 0.3s, box-shadow 0.3s';
+    });
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-5px)`;
+      card.style.boxShadow = `${-x * 12}px ${y * 12}px 36px rgba(204,0,0,0.18)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'border-color 0.3s, transform 0.55s cubic-bezier(.23,1,.32,1), box-shadow 0.55s';
+      card.style.transform = ''; card.style.boxShadow = '';
+    });
+  });
+
+  // === BOTÕES MAGNÉTICOS ===
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transition = 'background 0.22s, border-color 0.22s, box-shadow 0.22s';
+    });
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width  / 2) * 0.28;
+      const y = (e.clientY - r.top  - r.height / 2) * 0.28;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transition = 'background 0.22s, border-color 0.22s, box-shadow 0.22s, transform 0.45s cubic-bezier(.23,1,.32,1)';
+      btn.style.transform = '';
+      setTimeout(() => { btn.style.transition = ''; }, 480);
+    });
+  });
+
+  // === GLOW NOS NÚMEROS ===
+  const numGlowObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('lit'); numGlowObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.num-value').forEach(el => numGlowObs.observe(el));
+</script>
+</body>
+</html>
